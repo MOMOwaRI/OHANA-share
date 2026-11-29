@@ -205,7 +205,7 @@ document.getElementById('send').disabled = false;
 window.scrollTo(0, document.documentElement.scrollHeight);
 }
 document.getElementById('send').addEventListener('click', send);
-document.getElementById('q').addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send();}});
+var _q = document.getElementById('q'); _q.addEventListener('input', function(){ _q.style.height = 'auto'; _q.style.height = Math.min(_q.scrollHeight, 120) + 'px'; });
 </script>
 
 <script type="module">
