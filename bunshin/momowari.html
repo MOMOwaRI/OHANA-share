@@ -194,6 +194,10 @@ busy = true;
 document.getElementById('send').disabled = true;
 var wait = addMsg('考え中…', 'ai');
 var ans = await ask(q);
+if (!/占|運勢|運気|数秘|ホロスコープ|タロット|バイオリズム/.test(q)) {
+  var _f = ans.split('\n').filter(function(line){ return !(/ユニバーサルデイ/.test(line) || /今日の流れ/.test(line) || /今日のテーマ/.test(line) || /テーマは\s*[0-9０-９]/.test(line)); }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (_f) ans = _f;
+}
 ans = ans.replace(/^\s*MOMOwaRI AIです。?\s*/m, '').replace(/^\s*MOMOwaRIのAI分身です。?\s*/m, '').replace(/^\s*はじめまして、?MOMOwaRIのAI分身です。?\s*/m, '');
 renderText(wait, ans);
 attachCopy(wait, ans);
