@@ -84,6 +84,7 @@ body{padding-bottom:50px}
 .opanel{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 @media(min-width:761px){.oband{left:50%;right:auto;transform:translateX(-50%);width:720px;max-width:100vw;border-left:1.5px solid #e9ba77;border-right:1.5px solid #e9ba77;border-radius:14px 14px 0 0}}
 </style>
+<style id="wrap-fix">html,body{overflow-x:clip}.note,.pc-item,.notice-text,.msg,.omsg,.reply,.reply-msg,.ship-name,.bag-item{overflow-wrap:anywhere}</style>
 </head>
 <body><div class="wrap">
 <p class="crumb"><a href="../index.html">TOP</a> ＞ <a href="../koto.html">コト一覧</a> ＞ セレクト愛媛MAP</p>
@@ -641,6 +642,7 @@ document.querySelectorAll('.card').forEach(function(card){
 <a href="../koto.html">コト一覧</a>
 <a href="select-ehime.html">セレクト愛媛情報</a>
 <a href="select-ehime-map.html">セレクト愛媛MAP</a>
+<a href="../jisedai.html">OHANA次世代共創プロジェクト</a>
 <a href="../login.html">マイページ</a>
 <a href="https://momowari.github.io/ohana-jima/">OHANA島</a>
 <a href="https://momowari.github.io/">入口ページ</a>
@@ -811,7 +813,7 @@ if (has(text, ["誰", "主催", "やってる", "運営", "連絡"])) return QA[
 if (has(text, ["何", "とは", "OHANA", "おはな", "オハナ", "物々交換", "フリマ"])) return QA[0].a;
 return null;
 }
-QA.forEach(function(item){ if(!item.chip) return;
+QA.forEach(function(item){ if(!item.chip) return; if(['OHANAって何？','いつ・どこで開催？','参加のしかた','出店したい','100円券って何？'].indexOf(item.chip) < 0) return;
 var b = document.createElement('button');
 b.type = 'button';
 b.className = 'ochip';
@@ -897,6 +899,18 @@ try {
 } catch(e){}
 </script>
 <nav class="oband" data-lock aria-label="下部メニュー"><a href="https://momowari.github.io/ohana-jima/kai.html" target="_blank" rel="noopener">OHANA海🐠へ</a><a class="mid" href="https://line.me/ti/g2/mYaTcXbtKn2WFAAAY09vy4sDh9AoXGKvsavFCQ" target="_blank" rel="noopener">LINEオープンチャット</a></nav>
+<style id="bot-head-fix">
+.chat-panel .chat-head{flex-wrap:wrap}
+.chat-panel .chat-head>div{flex:1 1 140px;min-width:0}
+.chat-panel .chat-head .chat-close{order:4}
+.chat-panel .chat-head .chat-end{order:5;margin-left:auto}
+.chat-panel .chat{max-height:min(88vh,680px);max-height:min(88dvh,680px)}
+.chat-panel .chat-head img{height:60px}
+.chat-panel .qlinks{display:flex;flex-wrap:nowrap;gap:6px}
+.chat-panel .qlinks .oc-link{flex:1 1 0;text-align:center;white-space:nowrap;padding-left:2px;padding-right:2px;font-size:.78rem}
+.chat-panel .chat>p{font-size:.72rem!important;line-height:1.5;margin-top:6px!important}
+.chat-panel .chat-log{min-height:56px}
+</style>
 <style id="bot-bubble-fix">
 #fab-bot,#ofab-bot{display:none!important}
 .oband .mid{border-right:none!important}
