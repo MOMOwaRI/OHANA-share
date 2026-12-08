@@ -151,6 +151,7 @@ body{padding-bottom:50px}
   <div id="gen-trial" hidden style="border:2px solid #e8a04c;background:#fff8ec;border-radius:14px;padding:14px;margin:12px 0;text-align:left">
     <p style="font-weight:bold;font-size:1.05rem">✨ AIで1発生成（お試し・無料）</p>
     <p class="sub" style="margin-top:4px">お店や活動のURLを貼るだけで、AIが紹介ページの下書きを作ります。メンバー登録なしで試せます。「その場で作ってみる」は、その場で下書きが見れます。「申し込む」は、AIがじっくり作る形です。下書きは非公開で、確認と公開には無料メンバー登録が必要です。</p>
+    <p class="sub" style="margin-top:6px">ページは、ネットで公開されている情報を集めて作ります。<br>検索キーワードには、情報が見つかる店名・活動名を入れてください。情報が見つからない場合は、URL等をお願い致します。<br>参加は基本、愛媛県内の方です。県外の方は、オンラインにて100円券対応をお願いします。</p>
     <p style="margin:8px 0"><input type="url" id="gen-url2" placeholder="お店のURL（ホームページ・SNS・Googleマップなど）" style="width:100%;font-family:inherit;font-size:1rem;padding:10px;border:1.5px solid #d8c7ae;border-radius:10px"></p>
     <p style="margin:8px 0"><input type="text" id="gen-kw2" placeholder="キーワード（店名など、任意）" style="width:100%;font-family:inherit;font-size:1rem;padding:10px;border:1.5px solid #d8c7ae;border-radius:10px"></p>
     <p style="margin:8px 0"><input type="text" id="gen-name2" placeholder="あなたのお名前・ニックネーム（任意）" style="width:100%;font-family:inherit;font-size:1rem;padding:10px;border:1.5px solid #d8c7ae;border-radius:10px"></p>
@@ -234,6 +235,7 @@ body{padding-bottom:50px}
     <div class="create-card" id="gen-card" style="display:block;border:2px solid #e8a04c;background:#fff8ec">
       <p style="font-weight:bold">✨ AIで1発生成</p>
       <p class="sub">お店や活動のURLを貼るだけで、AIが紹介ページの下書きを作ります。下書きは非公開です。できたらここに出るので、確認してから公開できます。</p>
+      <p class="sub" style="margin-top:4px">ページは、ネットで公開されている情報を集めて作ります。<br>検索キーワードには、情報が見つかる店名・活動名を入れてください。情報が見つからない場合は、URL等をお願い致します。<br>参加は基本、愛媛県内の方です。県外の方は、オンラインにて100円券対応をお願いします。</p>
       <p style="margin:8px 0"><input type="url" id="gen-url" placeholder="お店のURL（ホームページ・SNS・Googleマップなど）" style="width:100%;font-family:inherit;font-size:1rem;padding:10px;border:1.5px solid #d8c7ae;border-radius:10px"></p>
       <p style="margin:8px 0"><input type="text" id="gen-kw" placeholder="キーワード（店名など、任意）" style="width:100%;font-family:inherit;font-size:1rem;padding:10px;border:1.5px solid #d8c7ae;border-radius:10px"></p>
       <button type="button" class="create-btn" id="btn-gen">AIで1発生成する（じっくり作る申込）</button>
@@ -241,6 +243,7 @@ body{padding-bottom:50px}
       <p class="sub" style="margin-top:4px">「その場で作る」は、数十秒で文章の下書きができて、そのまま下書きページになります。写真や詳しい情報は、あとから足せます。</p>
       <p class="sub" id="gen-msg" style="margin-top:8px"></p>
       <div id="gen-list"></div>
+      <div id="instant-admin"></div>
     </div>
     <div class="create-card" id="match-card" style="display:block">
       <p style="font-weight:bold">マッチング</p>
@@ -676,7 +679,45 @@ function submitGenTrial(){
   });
 }
 if($('btn-gen2')) $('btn-gen2').addEventListener('click', submitGenTrial);
-function notifyInstantGen(name, url, keyword){ try{ fetch('https://script.google.com/macros/s/AKfycbwN4wGpomi88-mxmBHdvxtQ1cJPem2Sq97IrqtaIMq4WwOMdrN-07pMdTEKYmtXJF7k/exec', {method: 'POST', mode: 'no-cors', body: new URLSearchParams({k: 'ohana-island-notify-2026', kind: 'gen', name: String(name || '').slice(0, 60), url: String(url || '').slice(0, 300), keyword: String(keyword || '').slice(0, 160)})}).catch(function(){}); }catch(e){} }
+function genDetailText(d){ if(!d) return ''; var parts = []; parts.push('名前：' + (d.nickname || '')); parts.push('カテゴリ：' + (d.category || '') + ((d.category === 'コト' && d.kotoGenre) ? '／' + d.kotoGenre : '')); if(d.catch) parts.push('キャッチ：' + d.catch); if(d.cmT && d.cmT.length) parts.push('画面テキスト：' + d.cmT.join(' ／ ')); if(d.area) parts.push('地域：' + d.area); if(d.intro) parts.push('紹介：' + d.intro); if(d.offering) parts.push('できること：' + d.offering); if(d.seeking) parts.push('探していること：' + d.seeking); if(d.tags && d.tags.length) parts.push('タグ：' + d.tags.join('、')); if(d.links && d.links.length) parts.push('リンク：' + d.links.map(function(L){ return ((L.t || '') + ' ' + (L.h || '')).trim(); }).join(' ／ ')); return parts.join('\n'); }
+function notifyInstantGen(name, url, keyword, data){ try{ fetch('https://script.google.com/macros/s/AKfycbwN4wGpomi88-mxmBHdvxtQ1cJPem2Sq97IrqtaIMq4WwOMdrN-07pMdTEKYmtXJF7k/exec', {method: 'POST', mode: 'no-cors', body: new URLSearchParams({k: 'ohana-island-notify-2026', kind: 'gen', name: String(name || '').slice(0, 60), url: String(url || '').slice(0, 300), keyword: String(keyword || '').slice(0, 160), detail: genDetailText(data).slice(0, 3800)})}).catch(function(){}); }catch(e){} }
+var ADMIN_UID = 'ELCzyeeoDCU4gveavc077L4jBqE3';
+function saveInstantGen(data, keyword){
+  try{
+    var u = (window.firebase && firebase.auth) ? firebase.auth().currentUser : null;
+    var doc = { nickname: data.nickname || '名前未設定', catch: data.catch || '', cmT: data.cmT || [], category: data.category || 'コト', kotoGenre: data.kotoGenre || 'お店', area: data.area || '', intro: data.intro || '', offering: data.offering || '', tags: data.tags || [], hpUrl: String(data.hpUrl || '').slice(0, 1000), seeking: data.seeking || '', links: data.links || [], keyword: String(keyword || '').slice(0, 160), generatorUid: u ? u.uid : '', status: 'new', profileDocId: '', createdAt: firebase.firestore.FieldValue.serverTimestamp(), updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+    return db.collection('instantGenDrafts').add(doc).then(function(ref){ data.__igd = ref.id; }).catch(function(){});
+  }catch(e){ return Promise.resolve(); }
+}
+function markInstantImported(data, docId){
+  if(!data || !data.__igd) return;
+  try{ db.collection('instantGenDrafts').doc(data.__igd).set({ status: 'imported', profileDocId: docId, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(function(){}); }catch(e){}
+}
+function loadInstantAdmin(){
+  var box = $('instant-admin'); if(!box) return;
+  if(uid !== ADMIN_UID){ box.innerHTML = ''; return; }
+  db.collection('instantGenDrafts').orderBy('createdAt', 'desc').limit(20).get().then(function(snap){
+    var h = '<p class="sub" style="margin-top:10px;font-weight:bold">その場生成の記録（管理者だけ表示）</p>';
+    if(snap.empty){ box.innerHTML = h + '<p class="sub">まだ記録はありません。</p>'; return; }
+    snap.forEach(function(doc){
+      var d = doc.data();
+      var dt = (d.createdAt && d.createdAt.toDate) ? d.createdAt.toDate().toLocaleString('ja-JP') : '';
+      h += '<div style="border:1.5px solid #ead9bd;background:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;text-align:left">';
+      h += '<p style="font-weight:bold">' + esc(d.nickname || '') + ' <span class="sub">' + esc(dt) + '／' + (d.status === 'imported' ? '取り込み済み' : '未取り込み') + '</span></p>';
+      h += '<p class="sub">' + esc(d.category || '') + (d.kotoGenre ? '／' + esc(d.kotoGenre) : '') + (d.area ? '／' + esc(d.area) : '') + (d.keyword ? '／キーワード：' + esc(d.keyword) : '') + '</p>';
+      if(d.catch) h += '<p class="sub">キャッチ：' + esc(d.catch) + '</p>';
+      if(d.intro) h += '<p class="sub">紹介：' + esc(d.intro) + '</p>';
+      if(d.offering) h += '<p class="sub">できること：' + esc(d.offering) + '</p>';
+      if(d.seeking) h += '<p class="sub">探している：' + esc(d.seeking) + '</p>';
+      if(d.tags && d.tags.length) h += '<p class="sub">タグ：' + esc(d.tags.join('、')) + '</p>';
+      if(d.hpUrl) h += '<p class="sub">URL：' + esc(d.hpUrl) + '</p>';
+      if(d.links && d.links.length) h += '<p class="sub">リンク：' + esc(d.links.map(function(L){ return ((L.t || '') + ' ' + (L.h || '')).trim(); }).join(' ／ ')) + '</p>';
+      if(d.profileDocId) h += '<p class="sub"><a href="' + pageHref(d.profileDocId) + '">取り込んだ下書きを見る</a></p>';
+      h += '</div>';
+    });
+    box.innerHTML = h;
+  }).catch(function(){});
+}
 function genUsed(){ try{ var d = new Date(); var key = 'ohana_gen_' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); var n = parseInt(localStorage.getItem(key) || '0', 10) + 1; localStorage.setItem(key, String(n)); return n; }catch(e){ return 1; } }
 function sanitizeGen(g, url){
   var cats = ['ヒト', 'モノ', 'コト']; var kg = ['お店', '情報', '活動', '体験'];
@@ -709,8 +750,8 @@ function runInstant(urlId, kwId, msgId, btn, done){
     btn.disabled = false;
     if(!g){ msg.textContent = 'うまく作れませんでした。「申し込む」の方で受け付けます。'; return; }
     var data = sanitizeGen(g, url); lastInstant = data; msg.textContent = '';
-    notifyInstantGen(data.nickname, url, 'その場生成：' + kw);
-    if(done) done(data);
+    notifyInstantGen(data.nickname, url, 'その場生成：' + kw, data);
+    saveInstantGen(data, kw).then(function(){ if(done) done(data); });
   });
 }
 if($('btn-gen2i')) $('btn-gen2i').addEventListener('click', function(){
@@ -733,8 +774,9 @@ if($('btn-geni')) $('btn-geni').addEventListener('click', function(){
     var u = firebase.auth().currentUser;
     if(!u){ $('gen-msg').textContent = 'ログインが必要です。'; return; }
     createDraftFromGen(data, u.uid).then(function(docId){
+      markInstantImported(data, docId);
       $('gen-msg').innerHTML = '下書きができました：<a href="' + pageHref(docId) + '">下書きを見る</a>';
-      loadPages();
+      loadPages(); loadInstantAdmin();
     }).catch(function(){ $('gen-msg').textContent = '下書きの保存ができませんでした。'; });
   });
 });
@@ -744,7 +786,7 @@ function importPendingInstant(uid){
   var data = null; try{ data = JSON.parse(raw); }catch(e){}
   try{ sessionStorage.removeItem('pendingInstantDraft'); }catch(e){}
   if(!data || !data.nickname) return;
-  createDraftFromGen(data, uid).then(function(){ notifyInstantGen(data.nickname, data.hpUrl || '', 'その場生成から取り込み'); try{ toast('お試しで作った下書きを取り込みました'); }catch(e){} loadPages(); }).catch(function(){});
+  createDraftFromGen(data, uid).then(function(docId){ markInstantImported(data, docId); notifyInstantGen(data.nickname, data.hpUrl || '', 'その場生成から取り込み', data); try{ toast('お試しで作った下書きを取り込みました'); }catch(e){} loadPages(); loadInstantAdmin(); }).catch(function(){});
 }
 if(location.hash === '#gen'){ setTimeout(function(){ var t = $('gen-trial'); if(t) t.scrollIntoView(); }, 600); }
 
@@ -792,6 +834,7 @@ auth.onAuthStateChanged(function(user){
   var fsl = $('first-step-link'); if(fsl) fsl.href = editHref(uid);
   ensureHitoPage().then(function(){ loadPages(); });
   loadGenRequests();
+  loadInstantAdmin();
   importPendingInstant(user.uid);
 });
 function nextMemberNo(){
