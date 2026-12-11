@@ -808,6 +808,7 @@ function render(d, editMode){
   loadSiblings();
   var icoSrc = d.iconData || baseIconData || (ownerUid === 'ELCzyeeoDCU4gveavc077L4jBqE3' ? 'momowari-icon.png' : '');
   (function(){
+    if(!ownerUid) return;
     db.collection('islandUsers').doc(ownerUid).get().then(function(isd){
       if(!isd.exists) return;
       var idata = isd.data() || {};
@@ -1146,7 +1147,7 @@ function setEdit(on){
 if(PREVIEW){ var __runPreview = function(){ if(typeof applyDraftGate !== 'function'){ window.applyDraftGate = function(){ var n = document.getElementById('draft-notice'); if(n) n.hidden = true; var b = document.getElementById('draft-banner'); if(b) b.hidden = true; var w = document.querySelector('.wrap'); if(w) w.style.display = ''; }; } if(typeof toast !== 'function'){ window.toast = function(){}; }
     if(typeof fitName !== 'function'){ window.fitName = function(){ var pn = $('p-name'); if(!pn) return; var len = (pn.textContent || '').trim().length; pn.style.fontSize = len > 14 ? '1.25rem' : (len > 10 ? '1.5rem' : ''); }; }
     if(typeof icoColor !== 'function'){ window.icoColor = function(name){ var cols = ['#e8a13a', '#5d9c6b', '#8a5fb0', '#2e6da4', '#e07b24', '#d1607a', '#4a90a4', '#a35c14']; var h = 0; var n = name || 'メ'; for(var i = 0; i < n.length; i++){ h = (h * 31 + n.charCodeAt(i)) >>> 0; } return cols[h % cols.length]; }; }
-    if(typeof setupTickets !== 'function'){ window.setupTickets = function(){}; } $('p-loading').hidden = true; var __pd = previewData(); if(__pd){ render(__pd, false); showPreviewBanner();
+    if(typeof setupTickets !== 'function'){ window.setupTickets = function(){}; } $('p-loading').hidden = true; var __pd = previewData(); if(__pd){ try{ render(__pd, false); }catch(e){} showPreviewBanner();
     window.__pvToggleEdit = function(){
       var pe = document.getElementById('pv-edit');
       if(editing){ window.__pvSave(); if(pe) pe.textContent = '✎ その場で直す'; return; }
@@ -1206,12 +1207,14 @@ function icoColor(name){ var h = 0; var n = name || 'メ'; for(var i = 0; i < n.
 var myTickets = 0;
 function renderTickets(){ var el = $('ticket-num'); if(el) el.textContent = myTickets; }
 function saveTickets(){
+  if(!ownerUid) return;
   var ref = db.collection('profiles').doc(ownerUid);
   ref.update({ tickets: myTickets }).catch(function(){ return ref.set({ tickets: myTickets }, { merge: true }); })
     .then(function(){ $('ticket-msg').textContent = '記録しました'; })
     .catch(function(){ $('ticket-msg').textContent = '記録できませんでした'; });
 }
 function loadTickets(){
+  if(!ownerUid){ renderTickets(); return; }
   db.collection('profiles').doc(ownerUid).get().then(function(doc){
     myTickets = (doc.exists && typeof doc.data().tickets === 'number') ? doc.data().tickets : 0;
     renderTickets();
