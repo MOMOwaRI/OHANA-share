@@ -84,7 +84,6 @@ body{padding-bottom:50px}
 .opanel{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 @media(min-width:761px){.oband{left:50%;right:auto;transform:translateX(-50%);width:720px;max-width:100vw;border-left:1.5px solid #e9ba77;border-right:1.5px solid #e9ba77;border-radius:14px 14px 0 0}}
 </style>
-<style id="wrap-fix">html,body{overflow-x:clip}.note,.pc-item,.notice-text,.msg,.omsg,.reply,.reply-msg,.ship-name,.bag-item{overflow-wrap:anywhere}</style>
 </head>
 <body><div class="wrap">
 <p class="crumb"><a href="../index.html">TOP</a> ＞ <a href="../koto.html">コト一覧</a> ＞ セレクト愛媛MAP</p>
@@ -148,7 +147,7 @@ body{padding-bottom:50px}
 <article class="card" data-g="買い物" data-name="美容師セレクト雑貨SHOP 【Lea Mahalo】">
 <span class="tag t-shop">買い物</span>
 <h3>美容師セレクト雑貨SHOP 【Lea Mahalo】</h3><span class="own">MOMOwaRIのお店</span><div class="tile" style="background:#967a00"><span class="tname long">美容師セレクト雑貨SHOP 【Lea Mahalo】</span><span class="tgenre">買い物</span></div>
-<p class="pick">店主（MOMOwaRI）のお店です。ベビー服・子ども服や雑貨のセレクトショップで、実店舗は来店予約制です。</p><p class="more">詳細を見る ▼</p><div class="detail" hidden><table><tr><th>ジャンル</th><td>買い物（雑貨店）</td></tr><tr><th>評価</th><td>★3.6（口コミ5件）※2026年11月2日確認時点のGoogleマップ表示</td></tr><tr><th>住所</th><td>松山市味酒町3-2-29 MAHALOビル1F</td></tr></table><div class="btns"><a class="btn main" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E5%AE%B9%E5%B8%AB%E3%82%BB%E3%83%AC%E3%82%AF%E3%83%88%E9%9B%91%E8%B2%A8SHOP%20%E3%80%90Lea%20Mahalo%E3%80%91%20%E6%84%9B%E5%AA%9B">Googleマップで開く</a></div></div>
+<p class="pick">店主（MOMOwaRI）のお店です。ベビー服・子ども服や雑貨のセレクトショップで、実店舗は来店予約制です。</p><p class="more">詳細を見る ▼</p><div class="detail" hidden><table><tr><th>ジャンル</th><td>買い物（雑貨店）</td></tr><tr><th>評価</th><td>★3.6（口コミ5件）※2026年11月2日確認時点のGoogleマップ表示</td></tr><tr><th>住所</th><td>松山市味酒町3-2-29 MAHALOビル1F</td></tr></table><div class="btns"><a class="btn main" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E5%AE%B9%E5%B8%AB%E3%82%BB%E3%83%AC%E3%82%AF%E3%83%88%E9%9B%91%E8%B2%A8SHOP%20%E3%80%90Lea%20Mahalo%E3%80%91%20%E6%84%9B%E5%AA%9B">Googleマップで開く</a><a class="btn" href="https://momowari.github.io/Lea-Mahalo/">公式サイト</a></div></div>
 </article>
 <article class="card" data-g="美容・サロン" data-name="MAHALO hair ID salon">
 <span class="tag t-shop">美容・サロン</span>
@@ -642,8 +641,6 @@ document.querySelectorAll('.card').forEach(function(card){
 <a href="../koto.html">コト一覧</a>
 <a href="select-ehime.html">セレクト愛媛情報</a>
 <a href="select-ehime-map.html">セレクト愛媛MAP</a>
-<a href="../jisedai.html">OHANA次世代共創プロジェクト</a>
-<a href="../tsukurou.html">ページ作りの応援（基本無料）</a>
 <a href="../login.html">マイページ</a>
 <a href="https://momowari.github.io/ohana-jima/">OHANA島</a>
 <a href="https://momowari.github.io/">入口ページ</a>
@@ -814,7 +811,7 @@ if (has(text, ["誰", "主催", "やってる", "運営", "連絡"])) return QA[
 if (has(text, ["何", "とは", "OHANA", "おはな", "オハナ", "物々交換", "フリマ"])) return QA[0].a;
 return null;
 }
-QA.forEach(function(item){ if(!item.chip) return; if(['OHANAって何？','いつ・どこで開催？','参加のしかた','出店したい','100円券って何？'].indexOf(item.chip) < 0) return;
+QA.forEach(function(item){ if(!item.chip) return;
 var b = document.createElement('button');
 b.type = 'button';
 b.className = 'ochip';
@@ -900,18 +897,6 @@ try {
 } catch(e){}
 </script>
 <nav class="oband" data-lock aria-label="下部メニュー"><a href="https://momowari.github.io/ohana-jima/kai.html" target="_blank" rel="noopener">OHANA海🐠へ</a><a class="mid" href="https://line.me/ti/g2/mYaTcXbtKn2WFAAAY09vy4sDh9AoXGKvsavFCQ" target="_blank" rel="noopener">LINEオープンチャット</a></nav>
-<style id="bot-head-fix">
-.chat-panel .chat-head{flex-wrap:wrap}
-.chat-panel .chat-head>div{flex:1 1 140px;min-width:0}
-.chat-panel .chat-head .chat-close{order:4}
-.chat-panel .chat-head .chat-end{order:5;margin-left:auto}
-.chat-panel .chat{max-height:min(88vh,680px);max-height:min(88dvh,680px)}
-.chat-panel .chat-head img{height:60px}
-.chat-panel .qlinks{display:flex;flex-wrap:nowrap;gap:6px}
-.chat-panel .qlinks .oc-link{flex:1 1 0;text-align:center;white-space:nowrap;padding-left:2px;padding-right:2px;font-size:.78rem}
-.chat-panel .chat>p{font-size:.72rem!important;line-height:1.5;margin-top:6px!important}
-.chat-panel .chat-log{min-height:56px}
-</style>
 <style id="bot-bubble-fix">
 #fab-bot,#ofab-bot{display:none!important}
 .oband .mid{border-right:none!important}
@@ -920,4 +905,10 @@ try {
 #bot-bubble:active{opacity:.85}
 </style>
 <button id="bot-bubble" type="button" aria-label="OHANAに質問する" onclick="event.stopPropagation();document.getElementById('ofab-bot').click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg></button>
+<style id="bot-ohead-fix">
+.opanel .ohead{flex-wrap:wrap}
+.opanel .ohead>div{flex:1 1 140px;min-width:0}
+.opanel .ohead .oclose{order:4}
+.opanel .ohead .oend{order:5}
+</style>
 </body></html>
